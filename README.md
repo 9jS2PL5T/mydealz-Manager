@@ -27,7 +27,7 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 - **Whitelist (Ausnahmen)**: Schütze gewünschte Deals vor dem Ausblenden durch Wortfilter (inkl. Wildcards)
 - **Temperatur-Override**: Zeige gefilterte Deals ab einer frei wählbaren Temperatur trotzdem als Ausnahme an
 - **Händlerfilter & Benutzerfilter**: Blockiere unerwünschte Händler oder einzelne Benutzer
-- **Preis- & Temperaturfilter**: Setze einen Maximalpreis oder blende kalte Deals unter einem Schwellwert aus
+- **Preis- & Temperaturfilter**: Setze einen Maximalpreis oder blende kalte Deals (unter 0°) aus
 - **Automatische Redundanz- & Konfliktprüfung**: Erkennt doppelte, abgedeckte oder sich widersprechende Filterregeln
 
 ### Verwaltung & Bedienung
