@@ -16,7 +16,7 @@ Feedback, Verbesserungsvorschläge oder konstruktive Hinweise sind jederzeit wil
 
 ## Installation
 
-Installiere das Script über [Greasyfork](https://greasyfork.org/de/scripts/522038-der-mydealz-manager-deine-pers%C3%B6nliche-deal-zentrale).
+Installiere das Script über [Greasyfork](https://greasyfork.org/de/scripts/522038-mydealz-manager).
 
 Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche Userscript-Erweiterung.
 
