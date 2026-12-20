@@ -3,6 +3,7 @@
 Ein Userscript zur Verwaltung und Filterung von Deals auf mydealz.de und preisjaeger.at.
 
 > **🌍 International Users:** This script can easily be adapted for *hotukdeals, Dealabs, Pepper.pl, Chollometro*, etc. [Scroll down to the English section](#-international-users--support-for-other-countries) to request support for your country!
+
 ---
 
 ## Hinweis zur Projektentwicklung
@@ -21,12 +22,23 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 
 ## Funktionen
 
-### Filter
-- **Wortfilter**: Blende Deals basierend auf Schlüsselwörtern aus. Unterstützt Wildcards (`*`) für flexible Teilabgleiche
-- **Händlerfilter**: Blockiere Deals von bestimmten Händlern
-- **Benutzerfilter**: Blende Deals von bestimmten Benutzern aus
-- **Preisfilter**: Setze eine Obergrenze für Deal-Preise
-- **Temperaturfilter**: Blende Deals unter 0° automatisch aus
+### Filter & Ausnahmen
+- **Wortfilter**: Blende Deals anhand von Schlüsselwörtern aus – mit Wildcards (`*`), Ziffernplatzhalter (`#`), flexiblen Trennern (`~`, z. B. `Balance~Board`), UND (`+`), ODER (`|`) und Negationen (`-`)
+- **Whitelist (Ausnahmen)**: Schütze gewünschte Deals vor dem Ausblenden durch Wortfilter (inkl. Wildcards)
+- **Temperatur-Override**: Zeige gefilterte Deals ab einer frei wählbaren Temperatur trotzdem als Ausnahme an
+- **Händlerfilter & Benutzerfilter**: Blockiere unerwünschte Händler oder einzelne Benutzer
+- **Preis- & Temperaturfilter**: Setze einen Maximalpreis oder blende kalte Deals unter einem Schwellwert aus
+- **Automatische Redundanz- & Konfliktprüfung**: Erkennt doppelte, abgedeckte oder sich widersprechende Filterregeln
+
+### Verwaltung & Bedienung
+- **Visueller Wortfilter-Builder**: Eingabe-Panel mit Operator-Buttons (`+`, `|`, `-`, `+-`, `*`, `#`, `~`) und direkten Wortvorschlägen aus dem Deal-Titel
+- **Deal-Schnellauswahl („Scharfstellen“)**: Langer Druck auf das Zahnrad-Icon macht Titelwörter (auf Touch-Geräten auch Händler und Benutzer) direkt im Deal antippbar
+- **Status-Badges**: „Ausnahme“- (Grün) und „Gefiltert“-Badges (Orange) oben links im Deal-Bild (auch auf Detailseiten und unter „Gespeicherte Inhalte“)
+- **Suchseiten-Modus**: Wähle zwischen Ignorieren, Hinweis-Balken zum gezielten Aufklappen oder vollständigem Ausblenden
+- **Schnelles Ausblenden & Zentrale Einstellungen**: Deals direkt ausblenden und alle Listen bequem über das Zahnrad-Icon verwalten
+- **Auto-Sync & Live-Tab-Sync**: Synchronisiere Filter und Einstellungen über dein eigenes GitHub-Gist sowie live zwischen offenen mydealz-Tabs
+- **Backup & Restore**: Exportiere und importiere deine Filterlisten inkl. Zeitstempeln als JSON-Datei
+- **Sortierungsspeicher**: Merkt sich auf Wunsch deine bevorzugte Sortierung und Zeitspanne
 
 <div align="center">
 
@@ -34,12 +46,6 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 
 </div>
 
-### Verwaltung
-- **Schnelles Ausblenden**: Klick auf das [X]-Symbol bei einem Deal zum sofortigen Ausblenden
-- **Zentrale Einstellungen**: Verwaltung aller Filter über das Zahnrad-Icon
-- **Backup & Restore**: Exportiere und importiere deine Filterlisten als JSON-Datei
-- **Sortierungsspeicher**: Speichere deine bevorzugten Sortierungseinstellungen
-  
 <div align="center">
 
 ![ezgif-14e9a511016c1fec](https://github.com/user-attachments/assets/d7e1ac51-0f15-4b69-8638-bf990f50a907)
@@ -49,15 +55,15 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 ## Verwendung
 
 1. Öffne mydealz.de oder preisjaeger.at
-2. Klicke auf das Zahnrad-Icon bei einem beliebigen Deal, um das Einstellungsmenü zu öffnen
+2. Klicke auf das Zahnrad-Icon bei einem beliebigen Deal, um das Einstellungsmenü zu öffnen (langer Druck aktiviert „Scharfstellen“)
 3. Konfiguriere deine Filter nach Bedarf
-4. Verwende das [X]-Symbol, um einzelne Deals schnell auszublenden
+4. Blende einzelne Deals bei Bedarf direkt aus oder verwalte Ausnahmen auf der Suchseite
 
 ## Kompatibilität
 
 - mydealz.de
 - preisjaeger.at
-- Desktop und Mobile
+- Desktop und Mobile (Touch)
 
 ## Lizenz
 
