@@ -23,7 +23,7 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 ## Funktionen
 
 ### Filter & Ausnahmen
-- **Wortfilter**: Blende Deals anhand von Schlüsselwörtern aus – mit Wildcards (`*`), Ziffernplatzhalter (`#`), flexiblen Trennern (`~`, z. B. `Balance~Board`), UND (`+`), ODER (`|`) und Negationen (`-`)
+- **Wortfilter & Händler-Kombination**: Blende Deals anhand von Schlüsselwörtern aus – mit Wildcards (`*`), Ziffernplatzhalter (`#`), flexiblen Trennern (`~`, z. B. `Balance~Board`), UND (`+`), ODER (`|`), Negationen (`-`) sowie direkter Verknüpfung mit dem Deal-Händler (`@Händler`, z. B. `PS4+@Amazon`)
 - **Whitelist (Ausnahmen)**: Schütze gewünschte Deals vor dem Ausblenden durch Wortfilter (inkl. Wildcards)
 - **Temperatur-Override**: Zeige gefilterte Deals ab einer frei wählbaren Temperatur trotzdem als Ausnahme an
 - **Händlerfilter & Benutzerfilter**: Blockiere unerwünschte Händler oder einzelne Benutzer
@@ -31,8 +31,8 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 - **Automatische Redundanz- & Konfliktprüfung**: Erkennt doppelte, abgedeckte oder sich widersprechende Filterregeln
 
 ### Verwaltung & Bedienung
-- **Visueller Wortfilter-Builder**: Eingabe-Panel mit Operator-Buttons (`+`, `|`, `-`, `+-`, `*`, `#`, `~`) und direkten Wortvorschlägen aus dem Deal-Titel
-- **Deal-Schnellauswahl („Scharfstellen“)**: Langer Druck auf das Zahnrad-Icon macht Titelwörter (auf Touch-Geräten auch Händler und Benutzer) direkt im Deal antippbar
+- **Visueller Wortfilter-Builder**: Eingabe-Panel mit Operator-Buttons (`+`, `|`, `-`, `+-`, `*`, `#`, `~`), Live-Suche, `@Händler`-Chip und direkten Wortvorschlägen aus dem Deal-Titel
+- **Direkt-Filter**: Langes Drücken auf das Zahnrad-Icon macht Titelwörter (auf Touch-Geräten auch Händler und Benutzer) direkt im Deal auswählbar – inkl. Bindestrich-Operatoren, editierbarer Sammel-Leiste für Kombi-Filter
 - **Status-Badges**: „Ausnahme“- (Grün) und „Gefiltert“-Badges (Orange) oben links im Deal-Bild (auch auf Detailseiten und unter „Gespeicherte Inhalte“)
 - **Suchseiten-Modus**: Wähle zwischen Ignorieren, Hinweis-Balken zum gezielten Aufklappen oder vollständigem Ausblenden
 - **Schnelles Ausblenden & Zentrale Einstellungen**: Deals direkt ausblenden und alle Listen bequem über das Zahnrad-Icon verwalten
@@ -55,7 +55,7 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 ## Verwendung
 
 1. Öffne mydealz.de oder preisjaeger.at
-2. Klicke auf das Zahnrad-Icon bei einem beliebigen Deal, um das Einstellungsmenü zu öffnen (langer Druck aktiviert „Scharfstellen“)
+2. Wähle das Zahnrad-Icon bei einem beliebigen Deal, um das Einstellungsmenü zu öffnen (langes Drücken startet den **Direkt-Filter**)
 3. Konfiguriere deine Filter nach Bedarf
 4. Blende einzelne Deals bei Bedarf direkt aus oder verwalte Ausnahmen auf der Suchseite
 
