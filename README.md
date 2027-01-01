@@ -37,15 +37,15 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 - **Backup & Restore**: Exportiere und importiere deine Filterlisten inkl. Zeitstempeln als JSON-Datei
 - **Such-Sortierung speichern**: Merkt sich auf Wunsch deine bevorzugte Sortierung und Zeitspanne bei der Deal-Suche und wendet sie beim nächsten Besuch automatisch an
 
-<div align="center">
+## Interaktive Live-Demo
 
-![ezgif-52bf62337b566571](https://github.com/user-attachments/assets/c2c70ae5-e184-4874-b7e6-a66252cfa217)
-
-</div>
+Probiere Menü, Direkt-Filter, Kombi-Filter und den 8-Schritte-Rundgang direkt im Browser aus – ohne Installation:
 
 <div align="center">
 
-![ezgif-14e9a511016c1fec](https://github.com/user-attachments/assets/d7e1ac51-0f15-4b69-8638-bf990f50a907)
+[![mydealz Manager – Interaktive Live-Demo](docs/demo-preview.png)](https://9jS2PL5T.github.io/mydealz-Manager/)
+
+**[▶ Interaktive Live-Demo öffnen](https://9jS2PL5T.github.io/mydealz-Manager/)**
 
 </div>
 
