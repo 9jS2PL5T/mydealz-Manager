@@ -39,7 +39,7 @@ Voraussetzung: [Tampermonkey](https://www.tampermonkey.net/) oder eine ähnliche
 
 ## Interaktive Live-Demo
 
-Probiere Menü, Direkt-Filter, Kombi-Filter und den 8-Schritte-Rundgang direkt im Browser aus – ohne Installation:
+Probiere das Script direkt im Browser aus – ohne Installation:
 
 <div align="center">
 
