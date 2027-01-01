@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mydealz Manager – Interaktive Live-Demo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-page: #0f1113;
+      --bg-card: #1d1f21;
+      --bg-card-left: #17191b;
+      --bg-header: #16181a;
+      --bg-chip: #292c30;
+      --border: #2f3337;
+      --text-main: #f0f2f4;
+      --text-muted: #9da3a8;
+      --accent: #1b8a3e;
+      --accent-hover: #21a64b;
+      --price: #4ade80;
+    }
+
+    [data-theme="light"] {
+      --bg-page: #eff1f3;
+      --bg-card: #ffffff;
+      --bg-card-left: #f7f8f9;
+      --bg-header: #ffffff;
+      --bg-chip: #eef0f2;
+      --border: #dce0e4;
+      --text-main: #1a1d20;
+      --text-muted: #5c646c;
+      --accent: #1b8a3e;
+      --accent-hover: #157032;
+      --price: #1b8a3e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding-bottom: 110px;
+    }
+
+    .demo-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .demo-header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .demo-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(27, 138, 62, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(27, 138, 62, 0.45);
+    }
+
+    [data-theme="light"] .demo-badge {
+      color: #157032;
+    }
+
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .demo-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .demo-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .demo-btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .demo-main {
+      max-width: 860px;
+      margin: 16px auto 0;
+      padding: 0 12px;
+    }
+
+    .demo-hint-bar {
+      background: rgba(27, 138, 62, 0.12);
+      border: 1px solid rgba(27, 138, 62, 0.4);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .js-threadList {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    article.thread {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 600px) {
+      article.thread {
+        grid-template-columns: 112px 1fr;
+      }
+    }
+
+    .thread-left {
+      background: var(--bg-card-left);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .thread-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      background: var(--bg-chip);
+      position: relative;
+    }
+
+    .thread-right {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .thread-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cept-vote-temp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      font-size: 13px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .temp-hot { color: #f87171; }
+    .temp-cold { color: #60a5fa; }
+
+    .thread-age {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-chip);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .thread-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .thread-title:hover {
+      text-decoration: underline;
+    }
+
+    .thread-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thread-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--price);
+    }
+
+    .thread-old-price {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .thread-discount {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(27, 138, 62, 0.2);
+      color: var(--price);
+    }
+
+    .thread-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .thread-meta-row a[data-t="merchantLink"] {
+      color: var(--text-main);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .thread-meta-row a[data-t="merchantLink"]:hover {
+      text-decoration: underline;
+    }
+
+    .thread-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .threadListCard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 6px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12.5px;
+    }
+
+    .footer-icon-link:hover {
+      background: var(--bg-chip);
+      color: var(--text-main);
+    }
+
+    .deal-cta {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Hilfs-Klassen, die mydealz Manager für Theme- & Button-Styling nutzt */
+    .color--text-TranslucentSecondary { color: var(--text-muted); }
+    .size--all-xs { font-size: 12.5px; }
+    .button--square { color: var(--text-muted); }
+    .button--square:hover { color: var(--text-main); }
+    svg.icon { fill: currentColor; }
+  </style>
+</head>
+<body>
+  <!-- Inline SVG-Symbole als Ersatz für das mydealz-Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <symbol id="mdm-demo-gear" viewBox="0 0 24 24">
+      <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.14 7.14 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.13.54-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.4.31.61.22l2.39-.96c.5.4 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.13-.54 1.63-.94l2.39.96c.22.09.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+    </symbol>
+    <symbol id="mdm-demo-cross" viewBox="0 0 24 24">
+      <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 1 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"/>
+    </symbol>
+  </svg>
+
+  <header class="demo-header">
+    <div class="demo-header-inner">
+      <div class="demo-brand">
+        <h1>mydealz Manager</h1>
+        <span class="demo-badge">Live-Demo</span>
+      </div>
+      <div class="demo-actions">
+        <button type="button" id="demoStartTourBtn" class="demo-btn demo-btn-primary">
+          <i class="fas fa-compass"></i> Rundgang starten
+        </button>
+        <button type="button" id="demoToggleThemeBtn" class="demo-btn">
+          <i class="fas fa-circle-half-stroke"></i> Theme
+        </button>
+        <button type="button" id="demoResetBtn" class="demo-btn">
+          <i class="fas fa-rotate-left"></i> Zurücksetzen
+        </button>
+        <a class="demo-btn" href="https://greasyfork.org/de/scripts/522038-mydealz-manager" target="_blank" rel="noopener">
+          <i class="fas fa-download"></i> Installieren
+        </a>
+        <a class="demo-btn" href="https://github.com/9jS2PL5T/mydealz-Manager" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <div class="demo-hint-bar">
+      <span>
+        <strong>Echtes Userscript im sicheren Demo-Modus:</strong>
+        Klicke auf das <strong>Zahnrad-Icon</strong> für das Menü – oder halte es kurz gedrückt für den <strong>Direkt-Filter</strong>.
+      </span>
+    </div>
+
+    <div class="js-threadList" data-t="threadList">
+      <!-- Deal 1: Sehr heißer Deal (1420°) mit Bindestrich-Wort & Händler mit ID -->
+      <article id="thread_demo_1" class="thread cept-thread-item thread--type-list" data-t="thread" data-merchant-id="10">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">🔧</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-hot">
+              <span class="overflow--wrap-off">1420°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 14 Min.</span>
+          </div>
+          <a href="#demo-deal-1" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            Bosch Akku-Bohrschrauber GSR 18V-55 inkl. 2x 4.0Ah Akku &amp; L-BOXX
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">129,00€</span>
+            <span class="thread-old-price">189,00€</span>
+            <span class="thread-discount">-32%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <a href="/search?merchant-id=10" data-t="merchantLink">Amazon</a>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>DealJäger</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Ideal für Bindestrich-Wörter („Akku-Bohrschrauber“), Temperatur-Ausnahme (1420°) und Kombi-Filter (@Amazon).</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-1-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 47</a>
+            </div>
+            <a href="#demo-deal-1" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deal 2: Heißer Elektronik-Deal (842°) -->
+      <article id="thread_demo_2" class="thread cept-thread-item thread--type-list" data-t="thread" data-merchant-id="20">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">📱</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-hot">
+              <span class="overflow--wrap-off">842°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 1 Std.</span>
+          </div>
+          <a href="#demo-deal-2" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            Apple iPhone 16 Pro 256GB Titan Schwarz – ohne Vertrag
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">949,00€</span>
+            <span class="thread-old-price">1.199,00€</span>
+            <span class="thread-discount">-21%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <a href="/search?merchant-id=20" data-t="merchantLink">MediaMarkt</a>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>TechFan</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Teste hier den Ziffernplatzhalter („iPhone+##“), Wildcards („Apple*“) oder die Temperatur-Ausnahme (842°).</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-2-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 89</a>
+            </div>
+            <a href="#demo-deal-2" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deal 3: Mittlerer Deal (289°) -->
+      <article id="thread_demo_5" class="thread cept-thread-item thread--type-list" data-t="thread" data-merchant-id="40">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">🧈</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-hot">
+              <span class="overflow--wrap-off">289°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 2 Std.</span>
+          </div>
+          <a href="#demo-deal-5" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            Lätta Original 450g Becher (Lokal im Markt)
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">1,19€</span>
+            <span class="thread-old-price">2,29€</span>
+            <span class="thread-discount">-48%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <a href="/search?merchant-id=40" data-t="merchantLink">ALDI Nord</a>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>Sparfuchs</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Teste hier den Benutzerfilter („Sparfuchs“ blendet Deal 3 &amp; 4 aus) oder „Lätta+@ALDI Nord“.</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-5-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 19</a>
+            </div>
+            <a href="#demo-deal-5" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deal 4: Flexibler Trenner (~) (156°) -->
+      <article id="thread_demo_3" class="thread cept-thread-item thread--type-list" data-t="thread" data-merchant-id="30">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">🛹</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-hot">
+              <span class="overflow--wrap-off">156°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 3 Std.</span>
+          </div>
+          <a href="#demo-deal-3" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            Balance-Board aus Buchenholz mit Filz für Kinder &amp; Erwachsene
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">24,99€</span>
+            <span class="thread-old-price">39,99€</span>
+            <span class="thread-discount">-38%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <a href="/search?merchant-id=30" data-t="merchantLink">Lidl</a>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>Sparfuchs</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Perfekt für den flexiblen Trenner (~): „Balance~Board“ erkennt Balanceboard, Balance-Board und Balance Board.</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-3-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 12</a>
+            </div>
+            <a href="#demo-deal-3" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deal 5: Zweiter Amazon-Deal (74°) -->
+      <article id="thread_demo_6" class="thread cept-thread-item thread--type-list" data-t="thread" data-merchant-id="10">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">🎮</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-hot">
+              <span class="overflow--wrap-off">74°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 4 Std.</span>
+          </div>
+          <a href="#demo-deal-6" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            Sony PlayStation 5 Slim Digital Edition (1 TB) inkl. DualSense Controller
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">379,00€</span>
+            <span class="thread-old-price">449,99€</span>
+            <span class="thread-discount">-16%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <a href="/search?merchant-id=10" data-t="merchantLink">Amazon</a>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>Gamer99</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Zweiter Deal von Amazon (74°): Ideal zum Vergleich zwischen „@Amazon“ (alle Amazon-Deals) und „PlayStation+@Amazon“.</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-6-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 31</a>
+            </div>
+            <a href="#demo-deal-6" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deal 6: Hochpreisiger Deal (18°) -->
+      <article id="thread_demo_7" class="thread cept-thread-item thread--type-list" data-t="thread" data-merchant-id="50">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">📲</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-hot">
+              <span class="overflow--wrap-off">18°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 5 Std.</span>
+          </div>
+          <a href="#demo-deal-7" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            Samsung Galaxy S25 Ultra 512GB Titanium Gray + Galaxy Buds3
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">1.099,00€</span>
+            <span class="thread-old-price">1.449,00€</span>
+            <span class="thread-discount">-24%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <a href="/search?merchant-id=50" data-t="merchantLink">Otto</a>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>TechFan</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Teste hier den Maximalpreis-Filter (z. B. 500€) oder „Galaxy+S##“ mit Ziffernplatzhaltern.</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-7-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 9</a>
+            </div>
+            <a href="#demo-deal-7" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deal 7: Kalter Deal (-12°) & Händler OHNE eigene ID -->
+      <article id="thread_demo_4" class="thread cept-thread-item thread--type-list" data-t="thread">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">🧖</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-cold">
+              <span class="overflow--wrap-off">-12°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 6 Std.</span>
+          </div>
+          <a href="#demo-deal-4" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            Kombi Sauna Optirelax Kopenhagen 180x180 cm inkl. Ofen
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">8.999€</span>
+            <span class="thread-old-price">9.999€</span>
+            <span class="thread-discount">-10%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <span>optirelax.de</span>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>SaunaFan</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Kalter Deal (-12°) und Händler ohne eigene Händlerseite („optirelax.de“) – lässt sich trotzdem direkt ausblenden.</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-4-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 5</a>
+            </div>
+            <a href="#demo-deal-4" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deal 8: Sehr kalter Deal (-45°) & weiterer Händler OHNE eigene ID -->
+      <article id="thread_demo_8" class="thread cept-thread-item thread--type-list" data-t="thread">
+        <div class="thread-left">
+          <div class="thread-thumb threadGrid-image">🔌</div>
+        </div>
+        <div class="thread-right threadListCard-body">
+          <div class="thread-top-row">
+            <div class="cept-vote-temp temp-cold">
+              <span class="overflow--wrap-off">-45°</span>
+            </div>
+            <span class="thread-age">Gepostet vor 8 Std.</span>
+          </div>
+          <a href="#demo-deal-8" class="thread-title thread-title--list thread-link js-thread-title" data-t="threadLink">
+            USB-C Ladekabel 1m Nylon-Geflecht (Versand aus Drittland)
+          </a>
+          <div class="thread-price-row">
+            <span class="thread-price">14,99€</span>
+            <span class="thread-old-price">19,99€</span>
+            <span class="thread-discount">-25%</span>
+          </div>
+          <div class="thread-meta-row">
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              Verfügbar bei <span>vego-shop.com</span>
+            </span>
+            <span class="color--text-TranslucentSecondary size--all-xs">
+              <span>Veröffentlicht von <span>Sparfuchs</span></span>
+            </span>
+          </div>
+          <p class="thread-desc">Sehr kalter Deal (-45°) zum Testen von „Kalte Deals ausblenden“ sowie Händlerfilter ohne ID („vego-shop.com“).</p>
+          <div class="threadListCard-footer">
+            <div class="footer-left">
+              <a href="#demo-deal-8-comments" class="footer-icon-link" data-t="commentsLink"><i class="far fa-comment"></i> 3</a>
+            </div>
+            <a href="#demo-deal-8" class="deal-cta">Zum Deal</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- 1) Kleiner Tampermonkey-Shim für die sichere Live-Demo im Browser -->
+  <script>
+    (function () {
+      const STORE_PREFIX = "mdm_live_demo_";
+      const memStore = new Map();
+
+      const showDemoToast = (msg) => {
+        let toast = document.getElementById("mdm-demo-shim-toast");
+        if (!toast) {
+          toast = document.createElement("div");
+          toast.id = "mdm-demo-shim-toast";
+          toast.style.cssText =
+            "position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:2147483647; background:#1b8a3e; color:#fff; padding:9px 14px; border-radius:8px; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.35); max-width:90vw; text-align:center;";
+          document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.style.display = "block";
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.style.display = "none";
+        }, 3200);
+      };
+
+      // Echte Datei-Downloads (z. B. JSON-Backup) im Demo-Modus abfangen
+      const origAnchorClick = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function (...args) {
+        const dlName = this.getAttribute("download");
+        const href = String(this.getAttribute("href") || "");
+        if (dlName !== null || href.startsWith("blob:")) {
+          showDemoToast(
+            `Demo-Modus: Datei-Download${dlName ? ` („${dlName}“)` : ""} ist hier deaktiviert.`
+          );
+          return;
+        }
+        return origAnchorClick.apply(this, args);
+      };
+
+      // Datei-Auswahl (z. B. JSON-Backup wiederherstellen) im Demo-Modus abfangen
+      const origInputClick = HTMLInputElement.prototype.click;
+      HTMLInputElement.prototype.click = function (...args) {
+        if (String(this.type || "").toLowerCase() === "file") {
+          showDemoToast("Demo-Modus: Backup wiederherstellen / Datei-Auswahl ist hier deaktiviert.");
+          return;
+        }
+        return origInputClick.apply(this, args);
+      };
+
+      // Relative mydealz-Links (/search, /profile, /deals) in window.open abfangen
+      const origWindowOpen = window.open.bind(window);
+      window.open = function (url, ...rest) {
+        const u = String(url || "");
+        if (u && !/^https:\/\/(?:github\.com|greasyfork\.org)\//i.test(u)) {
+          showDemoToast("Demo-Modus: Externe mydealz-Links sind in der Demo deaktiviert.");
+          return null;
+        }
+        return origWindowOpen(url, ...rest);
+      };
+
+      // Demo-Klicks auf Deal-Links, Datei-Inputs & relative mydealz-Links abfangen
+      document.addEventListener("click", (e) => {
+        const fileInput = e.target?.closest?.('input[type="file"]');
+        if (fileInput) {
+          e.preventDefault();
+          e.stopPropagation();
+          showDemoToast("Demo-Modus: Backup wiederherstellen / Datei-Auswahl ist hier deaktiviert.");
+          return;
+        }
+        const a = e.target?.closest?.('a[href^="#demo-deal"], a[href^="/search"], a[href^="/profile"], a[href*="/search?merchant-id="], a[href*="/profile/"], a[download]');
+        if (!a) return;
+        if (a.hasAttribute("download")) {
+          e.preventDefault();
+          const dlName = a.getAttribute("download");
+          showDemoToast(
+            `Demo-Modus: Datei-Download${dlName ? ` („${dlName}“)` : ""} ist hier deaktiviert.`
+          );
+          return;
+        }
+        if (a.closest("#mdm-settings-window")) {
+          e.preventDefault();
+          showDemoToast("Demo-Modus: Auf mydealz.de öffnet dieser Link die Händler-/Profilseite.");
+          return;
+        }
+        e.preventDefault();
+      }, true);
+
+      // SVG-Sprite-Referenzen (/assets/img/ico_...svg#gear|cross) auf lokale Inline-Symbole umbiegen
+      const rewriteSvgUses = (root) => {
+        (root || document).querySelectorAll("svg use").forEach((u) => {
+          const href = u.getAttribute("xlink:href") || u.getAttribute("href") || "";
+          if (href.endsWith("#gear")) {
+            u.setAttribute("xlink:href", "#mdm-demo-gear");
+            u.setAttribute("href", "#mdm-demo-gear");
+          } else if (href.endsWith("#cross")) {
+            u.setAttribute("xlink:href", "#mdm-demo-cross");
+            u.setAttribute("href", "#mdm-demo-cross");
+          }
+        });
+      };
+      new MutationObserver(() => rewriteSvgUses(document)).observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["href", "xlink:href"],
+      });
+
+      window.unsafeWindow = window;
+      window.GM_info = { script: { version: "1.23.2-demo", name: "mydealz Manager (Demo)" } };
+      window.GM_getValue = (key, def) => {
+        if (memStore.has(key)) return memStore.get(key);
+        try {
+          const raw = sessionStorage.getItem(STORE_PREFIX + key);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            memStore.set(key, parsed);
+            return parsed;
+          }
+        } catch (_e) {}
+        return def;
+      };
+      window.GM_setValue = (key, val) => {
+        memStore.set(key, val);
+        try {
+          sessionStorage.setItem(STORE_PREFIX + key, JSON.stringify(val));
+        } catch (_e) {}
+      };
+      window.GM_deleteValue = (key) => {
+        memStore.delete(key);
+        try {
+          sessionStorage.removeItem(STORE_PREFIX + key);
+        } catch (_e) {}
+      };
+      window.GM_registerMenuCommand = () => 1;
+      window.GM_unregisterMenuCommand = () => {};
+      window.GM_addValueChangeListener = () => 1;
+      window.GM_xmlhttpRequest = (opts) => {
+        showDemoToast("Demo-Modus: GitHub Auto-Sync / Netzwerkzugriffe sind hier deaktiviert.");
+        if (typeof opts?.onerror === "function") {
+          setTimeout(() => opts.onerror({ status: 0, statusText: "Demo-Modus" }), 0);
+        }
+      };
+
+      // Demo-Toolbar-Buttons
+      document.getElementById("demoToggleThemeBtn")?.addEventListener("click", () => {
+        const html = document.documentElement;
+        const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+      });
+
+      document.getElementById("demoResetBtn")?.addEventListener("click", () => {
+        try {
+          Object.keys(sessionStorage)
+            .filter((k) => k.startsWith(STORE_PREFIX))
+            .forEach((k) => sessionStorage.removeItem(k));
+        } catch (_e) {}
+        window.location.reload();
+      });
+
+      document.getElementById("demoStartTourBtn")?.addEventListener("click", () => {
+        // Öffnet das Menü beim ersten sichtbaren Deal und klickt auf den Hilfe-Button (?) für den Rundgang
+        const firstGear = document.querySelector('article:not(.mydealz-manager-hidden) button[data-t="mdmSettings"]');
+        if (!firstGear) return;
+        firstGear.click();
+        setTimeout(() => {
+          const helpBtn = document.querySelector('#mdm-settings-window button[title*="Rundgang"], #mdm-settings-window button[title*="Direkt-Filter"]');
+          if (helpBtn) helpBtn.click();
+        }, 120);
+      });
+    })();
+  </script>
+
+  <!-- 2) Echtes Userscript laden (lokal ../dist/mydealz-manager.user.js, auf GitHub Pages direkt die aktuelle GreasyFork-Version) -->
+  <script
+    src="../dist/mydealz-manager.user.js"
+    onerror="(function(){var s=document.createElement('script');s.src='https://update.greasyfork.org/scripts/522038/mydealz%20Manager.user.js';document.body.appendChild(s);})()"
+  ></script>
+</body>
+</html>
