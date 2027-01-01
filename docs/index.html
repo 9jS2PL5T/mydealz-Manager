@@ -754,6 +754,13 @@
         return origWindowOpen(url, ...rest);
       };
 
+      // Programmatisches Scrollen blockieren, solange das Operatoren-Menü offen ist (Fix für v1.23.2 in der Live-Demo)
+      const origScrollBy = window.scrollBy.bind(window);
+      window.scrollBy = function (...args) {
+        if (document.getElementById("mdmWpHyphenOpPopover")) return;
+        return origScrollBy(...args);
+      };
+
       // Demo-Klicks auf Deal-Links, Datei-Inputs & relative mydealz-Links abfangen
       document.addEventListener("click", (e) => {
         const fileInput = e.target?.closest?.('input[type="file"]');
@@ -866,10 +873,16 @@
     })();
   </script>
 
-  <!-- 2) Echtes Userscript laden (lokal ../dist/mydealz-manager.user.js, auf GitHub Pages direkt die aktuelle GreasyFork-Version) -->
-  <script
-    src="../dist/mydealz-manager.user.js"
-    onerror="(function(){var s=document.createElement('script');s.src='https://update.greasyfork.org/scripts/522038/mydealz%20Manager.user.js';document.body.appendChild(s);})()"
-  ></script>
+  <!-- 2) Echtes Userscript laden (lokal ../dist/mydealz-manager.user.js, online direkt die aktuelle GreasyFork-Version ohne 404) -->
+  <script>
+    (function () {
+      var s = document.createElement("script");
+      s.src =
+        location.protocol === "file:"
+          ? "../dist/mydealz-manager.user.js"
+          : "https://update.greasyfork.org/scripts/522038/mydealz%20Manager.user.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
